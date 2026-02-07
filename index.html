@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tasneem 👑</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+body{background:#0f2027;color:white;overflow-x:hidden}
+
+/* CANVAS BACKGROUND */
+canvas{position:fixed;top:0;left:0;z-index:-2}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-family:'Great Vibes',cursive;
+font-size:85px;
+background:linear-gradient(45deg,#fff,#a8edea,#fed6e3);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{margin-top:20px;font-size:22px}
+
+.hero button{
+margin-top:20px;
+padding:15px 50px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#00f2fe,#4facfe);
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 30px #00f2fe;
+transition:.4s;
+}
+
+.hero button:hover{transform:scale(1.1);box-shadow:0 0 60px #00f2fe}
+
+/* GLASS SECTION */
+.section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:60px 20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+}
+
+.card{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(25px);
+padding:60px;
+border-radius:30px;
+max-width:900px;
+text-align:center;
+color:#003366;
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+.card h2{
+font-family:'Great Vibes',cursive;
+font-size:55px;
+margin-bottom:30px;
+}
+
+#typedText{white-space:pre-line;line-height:2;font-size:19px}
+
+/* GALLERY */
+.gallery{text-align:center;padding:100px 20px}
+.gallery h2{
+font-family:'Great Vibes',cursive;
+font-size:65px;
+margin-bottom:60px;
+background:linear-gradient(45deg,#fff,#a8edea,#fed6e3);
+-webkit-background-clip:text;color:transparent;
+}
+
+.slideshow{max-width:420px;margin:auto;position:relative}
+
+.slideshow img{
+width:100%;
+border-radius:30px;
+display:none;
+padding:6px;
+background:linear-gradient(45deg,#00f2fe,#ff9a9e,#a8edea);
+background-size:400% 400%;
+animation:glow 6s ease infinite;
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+
+.slideshow img.active{display:block;animation:fade 1.5s}
+
+@keyframes glow{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.95)}
+to{opacity:1;transform:scale(1)}
+}
+
+/* CAKE */
+.cake{
+font-size:80px;
+cursor:pointer;
+margin-top:30px;
+transition:.3s;
+}
+.cake:hover{transform:scale(1.1)}
+
+/* BALLOONS */
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:40px;
+animation:rise linear infinite;
+}
+@keyframes rise{to{transform:translateY(-120vh)}}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#003366;
+padding:50px;
+border-radius:25px;
+text-align:center;
+display:none;
+box-shadow:0 30px 80px rgba(0,0,0,0.6);
+}
+.popup button{
+margin-top:20px;
+padding:10px 30px;
+border:none;
+border-radius:20px;
+background:#1c92d2;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3">
+</audio>
+
+<audio id="voiceNote">
+<source src="voice.mp3">
+</audio>
+
+<section class="hero">
+<h1>Happy Birthday Tasneem 👑</h1>
+<p>Celebrating your light, strength & beautiful soul ✨</p>
+<button onclick="start()">Open The Surprise 🎉</button>
+
+</section>
+
+<section class="section" id="message">
+<div class="card">
+<h2>A Special Message 💌</h2>
+<div id="typedText"></div>
+<div class="cake" onclick="lightCake()">🎂</div>
+</div>
+</section>
+
+<section class="gallery">
+<h2>Her Beautiful Moments ✨</h2>
+<div class="slideshow">
+<img src="her1.jpg" class="active">
+<img src="her2.jpg">
+<img src="her3.jpg">
+<img src="her4.jpg">
+</div>
+</section>
+
+<div class="popup" id="popup">
+<h2>🎉 Keep Shining!</h2>
+<p>The world is brighter because you're in it 💙</p>
+<button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+
+/* TYPEWRITER */
+const message=`Happy Birthday to the girl who means the world to me!
+
+Thank you for being my safe place, my partner in every crazy plan, and the one person who understands me without even trying.
+
+I'm so grateful for every laugh, every late-night talk, every memory, and every little moment we have shared. You deserve all the happiness and love.
+
+You're strong, beautiful and so talented. Watching you shine makes me happier than words can explain. I hope this year brings new opportunities and endless reasons to smile.
+
+Forever grateful for you 💙`;
+
+let i=0;
+function typeWriter(){
+if(i<message.length){
+document.getElementById("typedText").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typeWriter,18);
+}
+}
+
+function start(){
+document.getElementById("bgMusic").play();
+document.getElementById("message").scrollIntoView({behavior:"smooth"});
+typeWriter();
+}
+
+/* SLIDESHOW */
+let slideIndex=0;
+const slides=document.querySelectorAll(".slideshow img");
+setInterval(()=>{
+slides.forEach(s=>s.classList.remove("active"));
+slideIndex=(slideIndex+1)%slides.length;
+slides[slideIndex].classList.add("active");
+},3000);
+
+/* CONFETTI */
+function launchConfetti(){
+for(let i=0;i<200;i++){
+let c=document.createElement("div");
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top=Math.random()*100+"vh";
+c.style.width="6px";
+c.style.height="6px";
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),2000);
+}
+}
+
+/* CAKE INTERACTION */
+function lightCake(){
+document.querySelector(".cake").innerHTML="🎂✨";
+launchConfetti();
+setTimeout(()=>popup.style.display="block",1500);
+}
+
+/* BALLOONS */
+function balloon(){
+let b=document.createElement("div");
+b.classList.add("balloon");
+b.innerHTML="🎈";
+b.style.left=Math.random()*100+"vw";
+b.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),10000);
+}
+setInterval(balloon,1500);
+
+/* STAR + SHOOTING */
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let stars=[];
+for(let i=0;i<200;i++){
+stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2});
+}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+/* CURSOR SPARKLE */
+document.addEventListener("mousemove",e=>{
+let s=document.createElement("div");
+s.style.position="fixed";
+s.style.left=e.pageX+"px";
+s.style.top=e.pageY+"px";
+s.style.width="5px";
+s.style.height="5px";
+s.style.background="white";
+s.style.borderRadius="50%";
+s.style.pointerEvents="none";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),500);
+});
+
+function playVoice(){document.getElementById("voiceNote").play()}
+function closePopup(){popup.style.display="none"}
+
+</script>
+
+</body>
+</html>
